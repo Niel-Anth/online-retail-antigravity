@@ -2,7 +2,9 @@
 
 Proyecto reproducible de ciencia de datos en Python sobre el dataset transaccional **Online Retail** (comercio electrónico minorista y mayorista del Reino Unido, **01/12/2010 – 09/12/2011**). Incluye auditoría y limpieza con conciliación contable exacta, análisis estadístico descriptivo y exploratorio (**P1–P4**), visualizaciones estáticas **PNG** de nivel académico e informe web estático en `docs/` preparado para **GitHub Pages**.
 
-> **Estado**: Etapas 1–4 completadas y verificadas localmente (`docs/index.html` listo para publicar en GitHub Pages). **Aún no publicado en GitHub** (Etapa 5 pendiente de autorización).
+> **Informe web publicado (GitHub Pages)**: [https://niel-anth.github.io/online-retail-antigravity/](https://niel-anth.github.io/online-retail-antigravity/)
+>
+> **Estado**: Etapas 1–5 completadas y verificadas (repositorio y sitio web publicados en GitHub Pages).
 
 ---
 
@@ -93,4 +95,6 @@ requirements.txt dependencias exactas de Python
 
 ## Publicación en GitHub Pages
 
-*(Pendiente de Etapa 5 — aún no publicado).* Cuando se autorice subir a GitHub, solo se debe configurar un repositorio remoto, hacer `git push` y activar **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+- **Sitio público**: [https://niel-anth.github.io/online-retail-antigravity/](https://niel-anth.github.io/online-retail-antigravity/)
+- **Repositorio**: [https://github.com/Niel-Anth/online-retail-antigravity](https://github.com/Niel-Anth/online-retail-antigravity)
+- **Configuración**: `Settings → Pages → Deploy from a branch → main / /docs` (HTTPS forzado activado).

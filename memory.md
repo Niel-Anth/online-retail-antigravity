@@ -4,7 +4,9 @@ Memoria operativa del proyecto de datos **Online Retail**.
 
 ## Estado actual
 
-- **Fase**: **Etapa 5 — preparación local para GitHub Pages completada** (archivos verificados y preparados en staging; **sin commit aún por faltar `git config user.name`/`user.email` y sin `push` por no existir remoto**).
+- **Fase**: **Proyecto completado — Etapas 1 a 5 finalizadas, publicadas y verificadas en vivo.**
+- **Repositorio GitHub**: `https://github.com/Niel-Anth/online-retail-antigravity` (público, rama `main`, commit inicial `cd11373`).
+- **Informe web (GitHub Pages)**: `https://niel-anth.github.io/online-retail-antigravity/` (`main` / `/docs`, Enforce HTTPS activado).
 - **Fecha de última actualización**: `2026-12-20`.
 - **Entorno**: `.venv` (Python `3.12.10`, `pandas==3.0.1`, `numpy==2.4.3`, `matplotlib==3.10.8`, `seaborn==0.13.2`, `openpyxl==3.1.5`).
 - **Archivos de Etapa 1**: `.gitignore`, `requirements.txt`, `data/raw/Online Retail.xlsx`, `data/clean/{ventas_limpias,cancelaciones,excluidos_auditoria}.csv`, `analysis/{00_descargar_datos,01_limpieza}.py`, `outputs/{perfil_raw.json,resumen_limpieza.csv,revision_stockcodes_no_estandar.csv}`.
@@ -28,8 +30,8 @@ Memoria operativa del proyecto de datos **Online Retail**.
 
 ## Decisiones abiertas
 
-- Indicar `user.name` y `user.email` de Git para crear el commit inicial.
-- Proporcionar la **URL del repositorio remoto** en GitHub y autorizar `git commit`, `git push -u origin main` y la activación de GitHub Pages (`main` / `/docs`).
+- Ninguna pendiente para la versión v1 (las 5 etapas están cerradas y verificadas).
+- *Línea futura opcional (v2)*: segmentación RFM / clustering sobre gasto neto, reglas de asociación o modelos predictivos.
 
 ## Comprobaciones ejecutadas
 
@@ -44,7 +46,7 @@ Memoria operativa del proyecto de datos **Online Retail**.
 | Análisis (Etapa 2) | `analysis/02_analisis.py` ejecutado en `.venv` exclusivamente sobre `data/clean/` | 16 archivos regenerados en `outputs/` (`metricas_resumen.json` + 15 CSV); `checks_etapa2` = 8/8 `true`; `0` códigos no-producto/vales en ranking `Producto` (`3,799` códigos); conciliación exacta en P1, P2, P3, P4 y cancelaciones | **Verificado** |
 | Visualización (Etapa 3) | `analysis/03_visualizaciones.py` ejecutado en `.venv` sobre tablas definitivas de Etapa 2 + inspección visual de los 8 PNG | 8 gráficos PNG generados en `outputs/` (`fig_00`–`fig_07`), títulos/ejes/unidades (£)/notas/fuente completos, cancelaciones en negativo (`−£`), `C581484` (`23843`, `−£168,469.60`) y `C541433` (`23166`, `−£77,183.60`) verificadas y destacadas, 0 solapes ni recortes tras pulido visual | **Verificado** |
 | Web local y docs (Etapa 4) | `analysis/04_construir_web.py` + `README.md` + validación de enlaces, imágenes, hashes e indicadores | `8/8` PNG en `docs/assets/` con SHA-256 idéntico a `outputs/`; `8/8` `<img>` y `8/8` anclas internas válidas; `0` rutas inválidas (`../`, `file:///`); `18/18` indicadores contrastados con `metricas_resumen.json` y CSV | **Verificado (local)** |
-| Publicación (Etapa 5 — prep.) | Verificación de exclusiones, escaneo PII/secretos, `docs/.nojekyll`, enlaces de `README.md` y tamaño del repo | `56` archivos (`~4.71 MiB`); `0` archivos de `data/`, `.xlsx` o `.venv/`; `0` correos/tokens/rutas `C:\Users`; `0` enlaces rotos en `README.md`; falta `git config user.name/email` y remoto | Preparado (sin push) |
+| Publicación (Etapa 5) | Commit inicial (`cd11373`), `push` a `origin/main` y verificación en vivo de GitHub Pages (`main` / `/docs`, HTTPS) | `56` archivos publicados (`0` prohibidos); `HTTP 200 OK` en la URL pública; redirección `http:// → https://`; `8/8` PNG cargando con tamaño exacto; `9` tablas y `8` secciones; navegación y *lightbox* funcionales; `0` errores 4xx/5xx ni de consola | **Verificado (en vivo)** |
 
 ## Registro de IA
 
@@ -66,7 +68,9 @@ Memoria operativa del proyecto de datos **Online Retail**.
 
 | `2026-12-20` | Autorización de Etapa 4 (web) + preparación de Etapa 5 (GitHub Pages) | Se añadió `docs/.nojekyll`, se auditó el árbol Git (`Online Retail.xlsx`, `data/` y `.venv/` ignorados), se escanearon los archivos de texto (0 correos, 0 tokens, 0 rutas locales `C:\Users`) y se verificó `README.md` (0 enlaces rotos). No se hizo commit (faltan `user.name`/`user.email` en Git) ni `push` (sin remoto). | `git status --short --ignored`, escaneo regex en Python y verificación de tamaño (`~4.71 MiB`). |
 | `2026-12-20` | Confirmación de incluir `.agents/` en el repo público (sin commit ni push aún) | Se mantuvieron los `56` archivos preparados en *staging* (incluida `.agents/`). Se re-verificó la exclusión de `Online Retail.xlsx`, `data/` y `.venv/`. | `git diff --cached --name-only` + `git check-ignore -v`. |
+| `2026-12-20` | Publicación del repositorio y verificación de GitHub Pages (Etapa 5) | Se configuraron `user.name` (`Niel-Anth`), `user.email` y remoto `origin`; se realizó commit inicial `cd11373` y `git push -u origin main`. Tras activar GitHub Pages (`main` / `/docs`, HTTPS), se verificó la URL pública `https://niel-anth.github.io/online-retail-antigravity/`. | API de GitHub (`56` blobs, `0` excluidos) + HTTP `200` y navegador en vivo (`8/8` PNG, `9` tablas, `0` errores de consola/red). |
+| `2026-12-20` | Cierre documental final (`README.md` y `memory.md`) | Se añadió el enlace público de GitHub Pages al inicio y en la sección de publicación de `README.md`, y se registró el cierre de las 5 etapas y las URLs en `memory.md` sin alterar datos, scripts, gráficos ni resultados. | Revisión de `git diff`, verificación de enlaces en `README.md` y comprobación HTTP de GitHub Pages tras el push. |
 
 ## Próximo paso concreto
 
-Con confirmación de la persona usuaria: configurar `user.name`/`user.email` en Git, crear el commit inicial, agregar el remoto de GitHub, hacer `git push -u origin main`, activar **GitHub Pages** desde `main` / `/docs` y comprobar la URL pública real.
+Proyecto v1 finalizado y publicado. Eventuales mejoras futuras (v2): segmentación RFM / clustering sobre gasto neto (descontando cancelaciones) y modelos predictivos de retención o demanda.
