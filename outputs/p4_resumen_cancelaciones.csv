@@ -1,0 +1,6 @@
+segmento,filas,facturas_cancel,unidades_abs,importe_gbp,pct_vs_ventas_segmento
+Total cancelaciones (C*),9251,3836,275560,-893979.73,8.41
+Con CustomerID,8872,3654,273035,-608689.47,6.85
+Sin CustomerID,379,182,2525,-285290.26,16.36
+De categoría Producto,8668,3422,270017,-475901.16,4.64
+De categoría No producto / Ajuste,583,477,5543,-418078.57,108.92

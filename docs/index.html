@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis Exploratorio de Ventas y Clientes — Online Retail (UCI ID 352)</title>
+  <meta name="description" content="Informe académico reproducible de análisis exploratorio de ventas, productos, mercados y clientes sobre el dataset Online Retail (UCI ID 352, CC BY 4.0)." />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #10233E;
+      --teal: #2A7B88;
+      --teal-soft: #EBF5F7;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --crimson: #B91C1C;
+      --crimson-bg: #FEF2F2;
+      --crimson-border: #FCA5A5;
+      --slate: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(16, 35, 62, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1E293B;
+      background: var(--bg);
+      line-height: 1.62;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #F1F5F9;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: var(--navy);
+    }
+
+    /* Header / Hero */
+    header.hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #245A73 100%);
+      color: #FFFFFF;
+      padding: 3.4rem 1.5rem 2.8rem;
+      border-bottom: 4px solid var(--teal);
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      margin-bottom: 0.7rem;
+    }
+    header.hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.18;
+      font-weight: 800;
+      max-width: 900px;
+    }
+    header.hero p.lead {
+      margin: 0 0 1.4rem;
+      font-size: 1.06rem;
+      color: #E2E8F0;
+      max-width: 820px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F8FAFC;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* Sticky nav */
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc .toc-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      gap: 0.4rem 1.15rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    nav.toc a {
+      color: var(--slate);
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav.toc a:hover {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom-color: var(--teal);
+    }
+
+    /* Main content */
+    main {
+      padding: 2.2rem 1.5rem 4rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 2rem;
+      margin-bottom: 1.85rem;
+      scroll-margin-top: 64px;
+    }
+    section h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.48rem;
+      color: var(--navy);
+      border-left: 5px solid var(--teal);
+      padding-left: 0.75rem;
+    }
+    section .section-sub {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-left: 1.05rem;
+    }
+    section h3 {
+      margin: 1.65rem 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 1.4rem;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .kpi.navy { border-top-color: var(--navy); }
+    .kpi.crimson { border-top-color: var(--crimson); background: var(--crimson-bg); }
+    .kpi.amber { border-top-color: var(--amber); background: var(--amber-bg); }
+    .kpi .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0.2rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi.crimson .kpi-value { color: var(--crimson); }
+    .kpi .kpi-detail {
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1.2rem 0;
+      font-size: 0.94rem;
+    }
+    .callout strong.title {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.96rem;
+    }
+    .callout.info {
+      background: var(--teal-soft);
+      border: 1px solid #B6DCE3;
+      color: #134E5E;
+    }
+    .callout.warn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350F;
+    }
+    .callout.alert {
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson-border);
+      color: #7F1D1D;
+    }
+
+    /* Two-column layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .mini-card h4 {
+      margin: 0 0 0.5rem;
+      color: var(--navy);
+      font-size: 0.98rem;
+    }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+    }
+    .mini-card li { margin-bottom: 0.35rem; }
+
+    /* Figures */
+    figure {
+      margin: 1.4rem 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.04);
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+    figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--slate);
+      border-top: 1px solid #F1F5F9;
+      padding-top: 0.55rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 0.62rem 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    th.num, td.num { text-align: right; }
+    td {
+      padding: 0.52rem 0.72rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #F8FAFC; }
+    tr.row-total td {
+      background: #EFF6FF;
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 1px solid #BFDBFE;
+      border-bottom: 1px solid #BFDBFE;
+    }
+    tr.row-sub td {
+      color: var(--slate);
+      font-size: 0.84rem;
+      padding-left: 1.5rem;
+    }
+    tr.row-warn td { background: #FFFBEB; }
+    tr.row-alert td { background: #FEF2F2; }
+    td.neg { color: var(--crimson); font-weight: 600; }
+    td.note-cell { color: var(--muted); font-size: 0.82rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-prod { background: #E0F2FE; color: #0C4A6E; }
+    .badge-nonp { background: #FEF3C7; color: #92400E; }
+    .badge-warn { background: #FEE2E2; color: #991B1B; margin-left: 0.35rem; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--teal);
+    }
+    footer a { color: #7DD3FC; }
+    footer .footer-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    footer h4 {
+      margin: 0 0 0.5rem;
+      color: #FFFFFF;
+      font-size: 0.96rem;
+    }
+    footer p { margin: 0.25rem 0; }
+
+    @media (max-width: 680px) {
+      section { padding: 1.35rem 1.15rem; }
+      header.hero { padding: 2.3rem 1.15rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Informe reproducible de ciencia de datos · Python</div>
+      <h1>Análisis Exploratorio de Ventas y Clientes — Online Retail</h1>
+      <p class="lead">
+        ¿Qué productos, mercados (países) y periodos concentran los ingresos de la tienda de comercio electrónico
+        <strong>Online Retail</strong>, y cómo varía el comportamiento de compra entre clientes identificados y las cancelaciones?
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">Fuente: UCI ID 352 (Daqing Chen)</span>
+        <span class="meta-pill">Licencia: CC BY 4.0</span>
+        <span class="meta-pill">Periodo: 01/12/2010 – 09/12/2011</span>
+        <span class="meta-pill">Registros originales: 541,909</span>
+        <span class="meta-pill">Stack: Python 3.12 · pandas · Matplotlib · Seaborn</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Navegación del informe">
+    <div class="toc-inner">
+      <a href="#resumen">Resumen ejecutivo</a>
+      <a href="#metodologia">Metodología y limpieza</a>
+      <a href="#p1">P1 · Tiempo</a>
+      <a href="#p2">P2 · Productos y Pareto</a>
+      <a href="#p3">P3 · Países</a>
+      <a href="#p4">P4 · Clientes y cancelaciones</a>
+      <a href="#hallazgos">Hallazgos y limitaciones</a>
+      <a href="#conclusiones">Conclusiones</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- RESUMEN EJECUTIVO -->
+    <section id="resumen">
+      <h2>Resumen ejecutivo</h2>
+      <p class="section-sub">Indicadores verificados directamente desde los resultados definitivos de Python (<code>outputs/metricas_resumen.json</code>).</p>
+
+      <div class="kpi-grid">
+        <div class="kpi navy">
+          <div class="kpi-label">Ventas limpias (bruto)</div>
+          <div class="kpi-value">£10,631,048.74</div>
+          <div class="kpi-detail">524,877 líneas · 19,959 facturas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Solo categoría Producto</div>
+          <div class="kpi-value">£10,247,219.32</div>
+          <div class="kpi-detail">96.39% del total · 3,799 códigos</div>
+        </div>
+        <div class="kpi crimson">
+          <div class="kpi-label">Cancelaciones (C*, negativo)</div>
+          <div class="kpi-value">−£893,979.73</div>
+          <div class="kpi-detail">8.41% sobre ventas · 3,836 facturas</div>
+        </div>
+        <div class="kpi navy">
+          <div class="kpi-label">Ingreso neto poslimpieza</div>
+          <div class="kpi-value">£9,737,069.01</div>
+          <div class="kpi-detail">Ventas limpias + cancelaciones C*</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Ticket mediano / promedio</div>
+          <div class="kpi-value">£303.30</div>
+          <div class="kpi-detail">Mediana por pedido · media: £532.64</div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label">Clientes identificados (P4)</div>
+          <div class="kpi-value">4,338</div>
+          <div class="kpi-detail">65.58% recurrentes → 93.09% gasto</div>
+        </div>
+      </div>
+
+      <div class="callout alert">
+        <strong class="title">Hallazgo crítico sobre cancelaciones mayoristas puntuales</strong>
+        Las cancelaciones totales ascienden a <strong>−£893,979.73</strong> (operaciones anuladas con prefijo <code>C</code>).
+        De ellas, <strong>46.77%</strong> (−£418,078.57) corresponde a <code>No producto / Ajuste</code> (principalmente <code>AMAZONFEE</code> y <code>M</code>).
+        En <code>Producto</code> (−£475,901.16), solo <strong>dos facturas mayoristas anuladas</strong> —
+        <strong><code>23843</code> (<code>C581484</code>: −£168,469.60)</strong> y <strong><code>23166</code> (<code>C541433</code>: −£77,183.60)</strong> —
+        suman <strong>−£245,653.20</strong> (51.62% de las cancelaciones de producto) y explican los picos atípicos de enero y diciembre de 2011.
+      </div>
+    </section>
+
+    <!-- METODOLOGIA Y LIMPIEZA -->
+    <section id="metodologia">
+      <h2>Metodología y preparación de datos</h2>
+      <p class="section-sub">Flujo reproducible en Python: <code>obtener → limpiar → analizar → visualizar → publicar</code>. El archivo original <code>Online Retail.xlsx</code> no se modifica ni se sube a Git.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Decisiones metodológicas confirmadas</h4>
+          <ul>
+            <li><strong>Filas sin <code>CustomerID</code> (135,080 en crudo, 24.93%):</strong> se <strong>conservan</strong> en <code>ventas_limpias.csv</code> para P1–P3 y se excluyen únicamente en P4 (<code>HasCustomerID == True</code>).</li>
+            <li><strong>Esquema estricto de <code>ItemCategory</code>:</strong> contiene exclusivamente dos valores: <code>Producto</code> y <code>No producto / Ajuste</code>. Las subcategorías y observaciones se documentan en <code>ItemSubcategory</code> e <code>ItemObservation</code>.</li>
+            <li><strong>Reclasificación de los 35 códigos no estándar:</strong> <code>17</code> códigos en <code>No producto / Ajuste</code> (10 financieros/logísticos/ajustes, 5 vales de regalo <code>GIFT_0001_10..50</code> como <em>Vale de regalo</em> y 2 de mercancía destruida <code>79323LP</code>/<code>79323GR</code>) y <code>18</code> en <code>Producto</code> (<code>15056BL</code>, 7 <code>DCGS*</code> comerciales, <code>PADS</code> con observación por precio <code>£0.001</code>, y 9 <code>DCGS*</code> vacíos/<code>ebay</code> preservados en auditoría).</li>
+            <li><strong>Gráficos y publicación:</strong> PNG estáticos generados con Matplotlib/Seaborn; GitHub Pages se alimenta exclusivamente de <code>outputs/</code>.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Estadística de calidad verificada</h4>
+          <ul>
+            <li><strong>Fuente intacta:</strong> <code>data/raw/Online Retail.xlsx</code> (SHA-256 <code>43465A06F2CCF7C8…6424676D</code>).</li>
+            <li><strong>Duplicados exactos retirados (L2):</strong> 5,268 filas (8 columnas idénticas).</li>
+            <li><strong>Cancelaciones separadas (L3):</strong> 9,251 filas (prefijo <code>C</code>) en <code>cancelaciones.csv</code>.</li>
+            <li><strong>Excluidos auditados (L4):</strong> 3 ajustes <code>A*</code> (<code>A563185: +£11,062.06</code>, <code>A563186</code> y <code>A563187: −£11,062.06</code>; neto <strong>−£11,062.06</strong>), 1,336 filas con <code>Quantity ≤ 0</code> sin <code>C</code> y 1,174 con <code>UnitPrice ≤ 0</code>.</li>
+            <li><strong>Conciliación exacta:</strong> <strong>541,909</strong> filas y <strong>£9,747,747.93</strong> (diferencia de redondeo: <code>£0.0040 &lt; £0.01</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure>
+        <img src="assets/fig_00_limpieza_conciliacion.png" alt="Cascada de limpieza y composición de ventas limpias" loading="lazy" />
+        <figcaption><strong>Figura 0.</strong> Trazabilidad exacta desde las 541,909 filas originales hasta las 524,877 líneas de ventas limpias (£10,631,048.74), diferenciando categoría de ítem y disponibilidad de <code>CustomerID</code>.</figcaption>
+      </figure>
+
+      <h3>Tabla de conciliación (Etapa 1)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th class="num">Filas</th>
+              <th class="num">Importe (£)</th>
+              <th>Nota metodológica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-total"><td>0. Dataset original (crudo)</td><td class="num">541,909</td><td class="num">£9,747,747.93</td><td class="note-cell">Archivo data/raw/Online Retail.xlsx tras L1 (tipado)</td></tr>
+<tr><td>1. (-) Duplicados exactos (L2)</td><td class="num">-5,268</td><td class="num">−£21,740.98</td><td class="note-cell">8 columnas identicas; se conserva 1ra ocurrencia (ajuste al neto)</td></tr>
+<tr class="row-total"><td>= Subtotal unico</td><td class="num">536,641</td><td class="num">£9,726,006.95</td><td class="note-cell">Base sin duplicados exactos</td></tr>
+<tr><td>2. (-) Cancelaciones prefijo C (L3)</td><td class="num">-9,251</td><td class="num">£893,979.73</td><td class="note-cell">Exportadas a cancelaciones.csv (restar negativo suma al pasar de neto a ventas)</td></tr>
+<tr><td>3. (-) Ajustes prefijo A (L4)</td><td class="num">-3</td><td class="num">£11,062.06</td><td class="note-cell">Adjust bad debt -&gt; excluidos_auditoria.csv (restar negativo suma)</td></tr>
+<tr><td>4. (-) Cantidad &lt;= 0 sin C (L4)</td><td class="num">-1,336</td><td class="num">£0.00</td><td class="note-cell">Mermas/ajustes inventario -&gt; excluidos_auditoria.csv</td></tr>
+<tr><td>5. (-) Precio unitario &lt;= 0 (L4)</td><td class="num">-1,174</td><td class="num">£0.00</td><td class="note-cell">Muestras/precios 0 -&gt; excluidos_auditoria.csv</td></tr>
+<tr class="row-total"><td>= Ventas limpias totales (L6)</td><td class="num">524,877</td><td class="num">£10,631,048.74</td><td class="note-cell">Conserva filas sin CustomerID e incluye &#x27;No producto / Ajuste&#x27;</td></tr>
+<tr class="row-sub"><td>- De ellas: Producto</td><td class="num">522,540</td><td class="num">£10,247,219.32</td><td class="note-cell">Base para rankings y analisis de productos (P2)</td></tr>
+<tr class="row-sub"><td>- De ellas: No producto / Ajuste</td><td class="num">2,337</td><td class="num">£383,829.42</td><td class="note-cell">Envios, manuales, comisiones, descuentos, muestras, vales de regalo</td></tr>
+<tr class="row-sub"><td>- De ellas: con CustomerID</td><td class="num">392,692</td><td class="num">£8,887,208.89</td><td class="note-cell">Base para analisis de clientes (P4)</td></tr>
+<tr class="row-sub"><td>- De ellas: sin CustomerID</td><td class="num">132,185</td><td class="num">£1,743,839.85</td><td class="note-cell">Conservadas en P1-P3, excluidas en P4</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Estadística descriptiva resumida (asimetría media vs. mediana)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nivel</th>
+              <th>Variable</th>
+              <th class="num">n</th>
+              <th class="num">Media</th>
+              <th class="num">Mediana</th>
+              <th class="num">IQR</th>
+              <th class="num">P99</th>
+              <th class="num">Máx.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Línea (ventas limpias total)</td><td><code>Quantity</code></td><td class="num">524,877</td><td class="num">10.62</td><td class="num"><strong>4.00</strong></td><td class="num">10.00</td><td class="num">100.00</td><td class="num">80,995.00</td></tr>
+<tr><td>Línea (solo Producto)</td><td><code>UnitPrice (£)</code></td><td class="num">522,540</td><td class="num">3.27</td><td class="num"><strong>2.08</strong></td><td class="num">2.88</td><td class="num">16.63</td><td class="num">649.50</td></tr>
+<tr><td>Línea (ventas limpias total)</td><td><code>TotalAmount (£)</code></td><td class="num">524,877</td><td class="num">20.25</td><td class="num"><strong>9.92</strong></td><td class="num">13.80</td><td class="num">183.60</td><td class="num">168,469.60</td></tr>
+<tr><td>Pedido (ventas limpias total)</td><td><code>valor_pedido (£)</code></td><td class="num">19,959</td><td class="num">532.64</td><td class="num"><strong>303.30</strong></td><td class="num">341.76</td><td class="num">4,804.27</td><td class="num">168,469.60</td></tr>
+<tr><td>Cliente identificado (P4)</td><td><code>gasto_total (£)</code></td><td class="num">4,338</td><td class="num">2,048.69</td><td class="num"><strong>668.57</strong></td><td class="num">1,354.12</td><td class="num">19,780.49</td><td class="num">280,206.02</td></tr>
+<tr><td>Cliente identificado (P4)</td><td><code>pedidos_unicos</code></td><td class="num">4,338</td><td class="num">4.27</td><td class="num"><strong>2.00</strong></td><td class="num">4.00</td><td class="num">30.00</td><td class="num">209.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate);margin-top:0.5rem;">
+        En todas las variables la media supera ampliamente a la mediana debido a pedidos y compradores mayoristas. Por ello, este informe reporta la <strong>mediana y el IQR</strong> junto a la media como medidas robustas.
+      </p>
+    </section>
+
+    <!-- P1 -->
+    <section id="p1">
+      <h2>P1 · Evolución temporal, estacionalidad y horarios</h2>
+      <p class="section-sub">¿Cómo evolucionan los ingresos, pedidos y clientes activos por mes, día de semana y hora, y qué impacto tiene diciembre de 2011 al estar incompleto?</p>
+
+      <div class="callout warn">
+        <strong class="title">Advertencia temporal: diciembre 2011 está incompleto</strong>
+        Los datos cubren hasta el <strong>09/12/2011 12:50</strong> (24,833 filas y £637,790.33 brutos en 9 días). Por ello <code>2011-12*</code> se destaca en gris y se omite su variación intermensual (MoM) para evitar comparaciones erróneas.
+      </div>
+
+      <figure>
+        <img src="assets/fig_01_p1_evolucion_mensual.png" alt="Evolución mensual de ingresos, cancelaciones negativas y actividad comercial" loading="lazy" />
+        <figcaption><strong>Figura 1.</strong> Evolución mensual de ingresos brutos (apilando <code>Producto</code> y <code>No producto / Ajuste</code>), cancelaciones en valores negativos (<code>−£</code>) e ingreso neto. Destacan el pico de <strong>2011-11</strong> (£1,503,866.78) y las dos cancelaciones mayoristas puntuales.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/fig_02_p1_heatmap_dia_hora.png" alt="Ingresos por día de semana y mapa de calor día por hora" loading="lazy" />
+        <figcaption><strong>Figura 2.</strong> <strong>Jueves</strong> (£2,199,292.57) y Martes lideran la facturación semanal. <strong>Sábado registra 0 transacciones</strong> en todo el periodo. La franja activa va de <code>06:00–20:00</code>, con pico a las <strong>10:00</strong> (£1,444,814.77).</figcaption>
+      </figure>
+
+      <h3>Resumen mensual de ventas limpias y cancelaciones</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th class="num">Facturas</th>
+              <th class="num">Clientes (ID)</th>
+              <th class="num">Ventas limpias</th>
+              <th class="num">Cancelaciones (C*)</th>
+              <th class="num">Ingreso neto</th>
+              <th class="num">Tasa cancel.</th>
+              <th class="num">MoM ventas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2010-12</strong></td><td class="num">1,559</td><td class="num">885</td><td class="num">£821,452.73</td><td class="num neg">−£74,729.12</td><td class="num">£746,723.61</td><td class="num">9.10%</td><td class="num">n/a</td></tr>
+<tr><td><strong>2011-01</strong></td><td class="num">1,086</td><td class="num">741</td><td class="num">£689,811.61</td><td class="num neg">−£131,363.05</td><td class="num">£558,448.56</td><td class="num">19.04%</td><td class="num">-16.03%</td></tr>
+<tr><td><strong>2011-02</strong></td><td class="num">1,100</td><td class="num">758</td><td class="num">£522,545.56</td><td class="num neg">−£25,519.15</td><td class="num">£497,026.41</td><td class="num">4.88%</td><td class="num">-24.25%</td></tr>
+<tr><td><strong>2011-03</strong></td><td class="num">1,454</td><td class="num">974</td><td class="num">£716,215.26</td><td class="num neg">−£34,201.28</td><td class="num">£682,013.98</td><td class="num">4.78%</td><td class="num">+37.06%</td></tr>
+<tr><td><strong>2011-04</strong></td><td class="num">1,246</td><td class="num">856</td><td class="num">£536,968.49</td><td class="num neg">−£44,600.65</td><td class="num">£492,367.84</td><td class="num">8.31%</td><td class="num">-25.03%</td></tr>
+<tr><td><strong>2011-05</strong></td><td class="num">1,681</td><td class="num">1,056</td><td class="num">£769,296.61</td><td class="num neg">−£47,202.51</td><td class="num">£722,094.10</td><td class="num">6.14%</td><td class="num">+43.27%</td></tr>
+<tr><td><strong>2011-06</strong></td><td class="num">1,533</td><td class="num">991</td><td class="num">£760,547.01</td><td class="num neg">−£70,569.78</td><td class="num">£689,977.23</td><td class="num">9.28%</td><td class="num">-1.14%</td></tr>
+<tr><td><strong>2011-07</strong></td><td class="num">1,475</td><td class="num">949</td><td class="num">£718,076.12</td><td class="num neg">−£37,919.13</td><td class="num">£680,156.99</td><td class="num">5.28%</td><td class="num">-5.58%</td></tr>
+<tr><td><strong>2011-08</strong></td><td class="num">1,360</td><td class="num">935</td><td class="num">£746,779.32</td><td class="num neg">−£54,330.80</td><td class="num">£692,448.52</td><td class="num">7.28%</td><td class="num">+4.00%</td></tr>
+<tr><td><strong>2011-09</strong></td><td class="num">1,837</td><td class="num">1,266</td><td class="num">£1,056,435.19</td><td class="num neg">−£38,838.51</td><td class="num">£1,017,596.68</td><td class="num">3.68%</td><td class="num">+41.47%</td></tr>
+<tr><td><strong>2011-10</strong></td><td class="num">2,040</td><td class="num">1,364</td><td class="num">£1,151,263.73</td><td class="num neg">−£81,895.50</td><td class="num">£1,069,368.23</td><td class="num">7.11%</td><td class="num">+8.98%</td></tr>
+<tr><td><strong>2011-11</strong></td><td class="num">2,769</td><td class="num">1,664</td><td class="num">£1,503,866.78</td><td class="num neg">−£47,720.98</td><td class="num">£1,456,145.80</td><td class="num">3.17%</td><td class="num">+30.63%</td></tr>
+<tr class="row-warn"><td><strong>2011-12*</strong></td><td class="num">819</td><td class="num">615</td><td class="num">£637,790.33</td><td class="num neg">−£205,089.27</td><td class="num">£432,701.06</td><td class="num">32.16%</td><td class="num">n/a</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">*Mes incompleto (solo 9 días).</p>
+    </section>
+
+    <!-- P2 -->
+    <section id="p2">
+      <h2>P2 · Productos y concentración del catálogo (Pareto)</h2>
+      <p class="section-sub">¿Qué productos generan mayores ingresos y volumen de unidades vendidas, y qué tanto se concentran las ventas? Base exclusiva: categoría <code>Producto</code> (522,540 filas, 3,799 códigos, £10,247,219.32).</p>
+
+      <div class="callout info">
+        <strong class="title">Exclusión verificada de cargos y vales de regalo</strong>
+        Los 12 códigos de <code>No producto / Ajuste</code> con actividad en ventas limpias (2,337 filas, £383,829.42) — incluidos los <strong>5 vales de regalo <code>GIFT_0001_10..50</code></strong> (31 filas, £685.81) — están completamente excluidos de los rankings y de la curva de Pareto. <code>PADS</code> (3 filas, £0.003) se mantiene como <code>Producto</code> con observación por precio mínimo (<code>£0.001</code>).
+      </div>
+
+      <figure>
+        <img src="assets/fig_03_p2_top_productos.png" alt="Top 15 productos por ingreso bruto y volumen de unidades" loading="lazy" />
+        <figcaption><strong>Figura 3.</strong> Top 15 de la categoría <code>Producto</code> por ingreso bruto (£) y unidades vendidas. El Top 15 por ingreso representa <strong>11.71%</strong> del total de producto. Se advierten visualmente <code>23843</code> (anulación total) y <code>23166</code> (cancelación mayorista).</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/fig_04_p2_pareto_productos.png" alt="Curva de Pareto del catálogo de productos" loading="lazy" />
+        <figcaption><strong>Figura 4.</strong> Concentración Pareto sobre 3,799 códigos de <code>Producto</code>: <strong>234 códigos (6.16%)</strong> generan el 50%, <strong>816 (21.48%)</strong> generan el 80% y <strong>1319 (34.72%)</strong> generan el 90% del ingreso.</figcaption>
+      </figure>
+
+      <h3>Top 10 productos por ingreso bruto (excl. <code>No producto / Ajuste</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Código</th>
+              <th>Descripción canónica</th>
+              <th class="num">Unidades</th>
+              <th class="num">Facturas</th>
+              <th class="num">Ingreso bruto</th>
+              <th class="num">% Producto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td><code>22423</code></td><td>REGENCY CAKESTAND 3 TIER</td><td class="num">13,851</td><td class="num">1,988</td><td class="num">£174,156.54</td><td class="num">1.70%</td></tr>
+<tr class="row-alert"><td class="num">2</td><td><code>23843</code></td><td>PAPER CRAFT , LITTLE BIRDIE <span class="badge badge-warn">Anulado (C581484)</span></td><td class="num">80,995</td><td class="num">1</td><td class="num">£168,469.60</td><td class="num">1.64%</td></tr>
+<tr><td class="num">3</td><td><code>85123A</code></td><td>WHITE HANGING HEART T-LIGHT HOLDER</td><td class="num">37,933</td><td class="num">2,265</td><td class="num">£106,415.23</td><td class="num">1.04%</td></tr>
+<tr><td class="num">4</td><td><code>47566</code></td><td>PARTY BUNTING</td><td class="num">18,283</td><td class="num">1,685</td><td class="num">£99,445.23</td><td class="num">0.97%</td></tr>
+<tr><td class="num">5</td><td><code>85099B</code></td><td>JUMBO BAG RED RETROSPOT</td><td class="num">48,371</td><td class="num">2,089</td><td class="num">£94,159.81</td><td class="num">0.92%</td></tr>
+<tr class="row-alert"><td class="num">6</td><td><code>23166</code></td><td>MEDIUM CERAMIC TOP STORAGE JAR <span class="badge badge-warn">Cancel. may. (C541433)</span></td><td class="num">78,033</td><td class="num">247</td><td class="num">£81,700.92</td><td class="num">0.80%</td></tr>
+<tr><td class="num">7</td><td><code>23084</code></td><td>RABBIT NIGHT LIGHT</td><td class="num">30,739</td><td class="num">994</td><td class="num">£66,870.03</td><td class="num">0.65%</td></tr>
+<tr><td class="num">8</td><td><code>22086</code></td><td>PAPER CHAIN KIT 50&#x27;S CHRISTMAS</td><td class="num">19,329</td><td class="num">1,160</td><td class="num">£64,875.59</td><td class="num">0.63%</td></tr>
+<tr><td class="num">9</td><td><code>84879</code></td><td>ASSORTED COLOUR BIRD ORNAMENT</td><td class="num">36,362</td><td class="num">1,455</td><td class="num">£58,927.62</td><td class="num">0.58%</td></tr>
+<tr><td class="num">10</td><td><code>79321</code></td><td>CHILLI LIGHTS</td><td class="num">10,302</td><td class="num">661</td><td class="num">£54,096.36</td><td class="num">0.53%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Desglose de <code>ventas_limpias.csv</code> por categoría y subcategoría</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Subcategoría</th>
+              <th class="num">Filas</th>
+              <th class="num">Códigos</th>
+              <th class="num">Ingreso (£)</th>
+              <th class="num">% del total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="badge badge-prod">Producto</span></td><td>Producto estándar</td><td class="num">522,121</td><td class="num">3,790</td><td class="num">£10,229,905.15</td><td class="num">96.23%</td></tr>
+<tr><td><span class="badge badge-prod">Producto</span></td><td>Producto (código especial)</td><td class="num">419</td><td class="num">9</td><td class="num">£17,314.17</td><td class="num">0.16%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Envío / Franqueo</td><td class="num">1,832</td><td class="num">2</td><td class="num">£284,350.65</td><td class="num">2.67%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Ajuste manual</td><td class="num">317</td><td class="num">1</td><td class="num">£77,752.82</td><td class="num">0.73%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Comisión / Marketplace</td><td class="num">2</td><td class="num">1</td><td class="num">£13,761.09</td><td class="num">0.13%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Envío / Transporte</td><td class="num">141</td><td class="num">1</td><td class="num">£7,051.00</td><td class="num">0.07%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Vale de regalo</td><td class="num">31</td><td class="num">5</td><td class="num">£685.81</td><td class="num">0.01%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Comisión / Cargo financiero</td><td class="num">12</td><td class="num">1</td><td class="num">£165.00</td><td class="num">0.00%</td></tr>
+<tr><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td>Muestras</td><td class="num">2</td><td class="num">1</td><td class="num">£63.05</td><td class="num">0.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- P3 -->
+    <section id="p3">
+      <h2>P3 · Mercados geográficos y ticket por país</h2>
+      <p class="section-sub">¿Qué países aportan más ingresos y cómo difiere el ticket mediano entre Reino Unido y los mercados internacionales?</p>
+
+      <figure>
+        <img src="assets/fig_05_p3_paises.png" alt="Distribución geográfica Reino Unido vs internacional y Top 10 mercados internacionales" loading="lazy" />
+        <figcaption><strong>Figura 5.</strong> Reino Unido aporta <strong>£8,990,682.03 (84.57%)</strong>, mientras que los 37 mercados/etiquetas restantes suman <strong>£1,640,366.71 (15.43%)</strong> con un ticket mediano de <strong>£424.06</strong> frente a £299.94 en UK. Los 3 primeros mercados internacionales concentran el <strong>48.60%</strong> del ingreso fuera de UK.</figcaption>
+      </figure>
+
+      <h3>Top 10 mercados (incluyendo Reino Unido)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>País</th>
+              <th class="num">Facturas</th>
+              <th class="num">Clientes (ID)</th>
+              <th class="num">Ventas limpias</th>
+              <th class="num">% Total</th>
+              <th class="num">% sin UK</th>
+              <th class="num">Ticket mediano</th>
+              <th class="num">Tasa cancel.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>United Kingdom</strong></td><td class="num">18,018</td><td class="num">3,920</td><td class="num">£8,990,682.03</td><td class="num">84.57%</td><td class="num">—</td><td class="num">£299.94</td><td class="num">9.04%</td></tr>
+<tr><td><strong>Netherlands</strong></td><td class="num">94</td><td class="num">9</td><td class="num">£285,446.34</td><td class="num">2.69%</td><td class="num">17.40%</td><td class="num">£806.88</td><td class="num">0.27%</td></tr>
+<tr><td><strong>EIRE</strong></td><td class="num">288</td><td class="num">3</td><td class="num">£283,140.52</td><td class="num">2.66%</td><td class="num">17.26%</td><td class="num">£651.72</td><td class="num">7.12%</td></tr>
+<tr><td><strong>Germany</strong></td><td class="num">457</td><td class="num">94</td><td class="num">£228,678.40</td><td class="num">2.15%</td><td class="num">13.94%</td><td class="num">£354.85</td><td class="num">3.13%</td></tr>
+<tr><td><strong>France</strong></td><td class="num">392</td><td class="num">87</td><td class="num">£209,625.37</td><td class="num">1.97%</td><td class="num">12.78%</td><td class="num">£375.14</td><td class="num">5.87%</td></tr>
+<tr><td><strong>Australia</strong></td><td class="num">57</td><td class="num">9</td><td class="num">£138,453.81</td><td class="num">1.30%</td><td class="num">8.44%</td><td class="num">£429.60</td><td class="num">1.04%</td></tr>
+<tr><td><strong>Spain</strong></td><td class="num">90</td><td class="num">30</td><td class="num">£61,558.56</td><td class="num">0.58%</td><td class="num">3.75%</td><td class="num">£431.89</td><td class="num">11.05%</td></tr>
+<tr><td><strong>Switzerland</strong></td><td class="num">54</td><td class="num">21</td><td class="num">£57,067.60</td><td class="num">0.54%</td><td class="num">3.48%</td><td class="num">£625.96</td><td class="num">1.23%</td></tr>
+<tr><td><strong>Belgium</strong></td><td class="num">98</td><td class="num">25</td><td class="num">£41,196.34</td><td class="num">0.39%</td><td class="num">2.51%</td><td class="num">£346.39</td><td class="num">0.69%</td></tr>
+<tr><td><strong>Sweden</strong></td><td class="num">36</td><td class="num">8</td><td class="num">£38,367.83</td><td class="num">0.36%</td><td class="num">2.34%</td><td class="num">£366.96</td><td class="num">4.65%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate);margin-top:0.5rem;">
+        <strong>Observaciones de concentración geográfica:</strong> <code>Netherlands</code> (9 clientes identificados) depende en gran medida del cliente <code>14646</code> (£280,206.02); <code>EIRE</code> tiene solo 3 clientes con ID; <code>Hong Kong</code> registra £15,483.00 con <strong>0 clientes identificados</strong> (todas sus compras son anónimas); <code>Singapore</code> presenta una tasa de cancelación de 57.14% por ajuste no-producto; y existen dos etiquetas no-país: <code>Unspecified</code> (£4,740.94) y <code>European Community</code> (£1,300.25).
+      </p>
+    </section>
+
+    <!-- P4 -->
+    <section id="p4">
+      <h2>P4 · Clientes identificados y operaciones anuladas</h2>
+      <p class="section-sub">¿Cómo se distribuye la frecuencia, el gasto y la recurrencia entre los clientes con <code>CustomerID</code>, y cuál es la magnitud real de las cancelaciones?</p>
+
+      <figure>
+        <img src="assets/fig_06_p4_clientes_distribucion.png" alt="Distribución logarítmica del gasto y concentración de clientes identificados" loading="lazy" />
+        <figcaption><strong>Figura 6.</strong> Base P4: 4,338 clientes identificados (£8,887,208.89, 83.60% del ingreso limpio). Mediana de gasto: <strong>£668.57</strong> (media: £2,048.69). El Top 1% (44 clientes) aporta <strong>32.06%</strong>, el Top 5% el <strong>50.46%</strong> y el Top 20% el <strong>74.68%</strong>.</figcaption>
+      </figure>
+
+      <h3>Cobertura de P4 y recurrencia de clientes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Segmento</th>
+              <th class="num">Filas</th>
+              <th class="num">Facturas</th>
+              <th class="num">Clientes (ID)</th>
+              <th class="num">Ingreso (£)</th>
+              <th class="num">% sobre base</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ventas con CustomerID (base P4)</td><td class="num">392,692</td><td class="num">18,532</td><td class="num">4,338</td><td class="num">£8,887,208.89</td><td class="num">83.60%</td></tr>
+<tr><td>Ventas sin CustomerID (excluidas de P4)</td><td class="num">132,185</td><td class="num">1,427</td><td class="num">—</td><td class="num">£1,743,839.85</td><td class="num">16.40%</td></tr>
+<tr><td>Clientes recurrentes (&gt;= 2 pedidos)</td><td class="num">359,794</td><td class="num">17,039</td><td class="num">2,845</td><td class="num">£8,273,219.33</td><td class="num">93.09%</td></tr>
+<tr><td>Clientes compra única (1 pedido)</td><td class="num">32,898</td><td class="num">1,493</td><td class="num">1,493</td><td class="num">£613,989.56</td><td class="num">6.91%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cancelaciones y operaciones anuladas (prefijo <code>C</code>, valores negativos)</h3>
+      <div class="callout alert">
+        <strong class="title">Las cancelaciones no son ventas positivas</strong>
+        Todas las cancelaciones se muestran en <strong>valores negativos (−£)</strong>. Dos operaciones mayoristas concentran más de la mitad de las devoluciones de <code>Producto</code>:
+        <strong>Producto <code>23843</code> (<code>C581484</code>): −£168,469.60</strong> (80,995 uds., anula la única venta del ítem) y
+        <strong>Producto <code>23166</code> (<code>C541433</code>): −£77,183.60</strong> (74,215 uds., cliente <code>12346</code>).
+      </div>
+
+      <figure>
+        <img src="assets/fig_07_p4_cancelaciones.png" alt="Top 12 ítems cancelados en valores negativos y desglose total de cancelaciones" loading="lazy" />
+        <figcaption><strong>Figura 7.</strong> Magnitud negativa de las operaciones anuladas (−£893,979.73). El 46.77% proviene de <code>No producto / Ajuste</code> (<code>AMAZONFEE</code>, <code>M</code>, <code>POST</code>…), el 18.84% de la factura <code>C581484</code> (<code>23843</code>), el 8.63% de <code>C541433</code> (<code>23166</code>) y el 25.76% restante de otros productos.</figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Segmento de cancelación</th>
+                <th class="num">Facturas</th>
+                <th class="num">Importe (−£)</th>
+                <th class="num">% vs. ventas seg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Total cancelaciones (C*)</td><td class='num'>3,836</td><td class='num neg'>−£893,979.73</td><td class='num'>8.41%</td></tr><tr><td>Con CustomerID</td><td class='num'>3,654</td><td class='num neg'>−£608,689.47</td><td class='num'>6.85%</td></tr><tr><td>Sin CustomerID</td><td class='num'>182</td><td class='num neg'>−£285,290.26</td><td class='num'>16.36%</td></tr><tr><td>De categoría Producto</td><td class='num'>3,422</td><td class='num neg'>−£475,901.16</td><td class='num'>4.64%</td></tr><tr><td>De categoría No producto / Ajuste</td><td class='num'>477</td><td class='num neg'>−£418,078.57</td><td class='num'>108.92%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <h4>Lectura correcta de la tabla de cancelaciones</h4>
+          <ul>
+            <li>El <code>8.41%</code> global mezcla cargos operativos con devoluciones reales de mercancía.</li>
+            <li>La tasa de cancelación exclusiva de <strong><code>Producto</code> es 4.64%</strong> (−£475,901.16).</li>
+            <li>El segmento <code>No producto / Ajuste</code> supera el 100% (−£418,078.57 vs. £383,829.42) porque <code>AMAZONFEE</code> y otros cargos se registran mayoritariamente en facturas <code>C*</code> negativas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Top 10 ítems por importe anulado (−£)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th class="num">Facturas C*</th>
+              <th class="num">Uds. anuladas</th>
+              <th class="num">Importe (−£)</th>
+              <th class="num">% Total cancel.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AMAZONFEE</code></td><td>AMAZON FEE</td><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td class="num">32</td><td class="num">32</td><td class="num neg">−£235,281.59</td><td class="num">26.32%</td></tr>
+<tr class="row-alert"><td><code>23843</code></td><td>PAPER CRAFT , LITTLE BIRDIE (C581484)</td><td><span class="badge badge-prod">Producto</span></td><td class="num">1</td><td class="num">80,995</td><td class="num neg">−£168,469.60</td><td class="num">18.84%</td></tr>
+<tr><td><code>M</code></td><td>Manual</td><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td class="num">223</td><td class="num">4,066</td><td class="num neg">−£146,784.46</td><td class="num">16.42%</td></tr>
+<tr class="row-alert"><td><code>23166</code></td><td>MEDIUM CERAMIC TOP STORAGE JAR (C541433: −£77,183.60)</td><td><span class="badge badge-prod">Producto</span></td><td class="num">10</td><td class="num">74,494</td><td class="num neg">−£77,479.64</td><td class="num">8.67%</td></tr>
+<tr><td><code>POST</code></td><td>POSTAGE</td><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td class="num">124</td><td class="num">147</td><td class="num neg">−£11,871.24</td><td class="num">1.33%</td></tr>
+<tr><td><code>22423</code></td><td>REGENCY CAKESTAND 3 TIER</td><td><span class="badge badge-prod">Producto</span></td><td class="num">180</td><td class="num">855</td><td class="num neg">−£9,697.05</td><td class="num">1.08%</td></tr>
+<tr><td><code>CRUK</code></td><td>CRUK Commission</td><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td class="num">16</td><td class="num">16</td><td class="num neg">−£7,933.43</td><td class="num">0.89%</td></tr>
+<tr><td><code>BANK CHARGES</code></td><td>Bank Charges</td><td><span class="badge badge-nonp">No producto / Ajuste</span></td><td class="num">25</td><td class="num">25</td><td class="num neg">−£7,340.64</td><td class="num">0.82%</td></tr>
+<tr><td><code>85123A</code></td><td>WHITE HANGING HEART T-LIGHT HOLDER</td><td><span class="badge badge-prod">Producto</span></td><td class="num">42</td><td class="num">2,578</td><td class="num neg">−£6,624.30</td><td class="num">0.74%</td></tr>
+<tr><td><code>21108</code></td><td>FAIRY CAKE FLANNEL ASSORTED COLOUR</td><td><span class="badge badge-prod">Producto</span></td><td class="num">3</td><td class="num">3,150</td><td class="num neg">−£6,591.42</td><td class="num">0.74%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HALLAZGOS Y LIMITACIONES -->
+    <section id="hallazgos">
+      <h2>Hallazgos relevantes y limitaciones del dataset</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Hallazgos clave</h4>
+          <ul>
+            <li><strong>Estacionalidad marcada:</strong> el último trimestre completo (sep–nov 2011) concentra el mayor crecimiento, culminando en noviembre (£1,503,866.78).</li>
+            <li><strong>Operación laboral de L–V y Domingo:</strong> sin actividad en sábados; pico operativo entre 10:00 y 15:00.</li>
+            <li><strong>Ley 80/20 en catálogo:</strong> el 21.48% de los productos (816 códigos) genera el 80% del ingreso.</li>
+            <li><strong>Alto valor de la fidelización:</strong> el 65.58% de clientes recurrentes aporta el 93.09% del gasto identificado.</li>
+            <li><strong>Sesgo por compras/anulaciones mayoristas:</strong> evaluar ingresos netos evita sobreestimar productos como <code>23843</code> o clientes como <code>16446</code> (neto real £2.90).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Limitaciones conocidas</h4>
+          <ul>
+            <li><strong>Mes final truncado:</strong> diciembre 2011 solo contiene 9 días (hasta el 09/12/2011 12:50).</li>
+            <li><strong>Compras sin identificar:</strong> el 16.40% del ingreso limpio (£1,743,839.85) carece de <code>CustomerID</code> y queda fuera de P4.</li>
+            <li><strong>Sin costos ni márgenes:</strong> el dataset reporta ingresos brutos/netos en <code>£</code>, no utilidad ni costos de adquisición/envío.</li>
+            <li><strong>Gran variabilidad de descripciones:</strong> se asignó una descripción canónica (la más frecuente) por <code>StockCode</code> normalizado para evitar fragmentación.</li>
+            <li><strong>Etiquetas geográficas generales:</strong> incluye <code>Unspecified</code> y <code>European Community</code>.</li>
+            <li><strong>Códigos de auditoría preservados:</strong> 9 códigos <code>DCGS*</code> con descripción vacía o <code>ebay</code> permanecen en <code>excluidos_auditoria.csv</code> sin inventar descripciones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section id="conclusiones">
+      <h2>Conclusiones y línea futura (v2)</h2>
+      <p>
+        El análisis exploratorio demuestra que <strong>Online Retail</strong> opera como un negocio mixto minorista/mayorista con fuerte concentración en tres dimensiones: <strong>temporal</strong> (sep–nov, días laborables, franja 10:00–15:00), <strong>de catálogo</strong> (21.5% de los productos genera el 80% del ingreso) y <strong>geográfica y de clientes</strong> (84.6% en Reino Unido y 93.1% del gasto identificado proveniente de clientes recurrentes).
+      </p>
+      <p>
+        Asimismo, separar explícitamente <code>Producto</code> de <code>No producto / Ajuste</code> y visualizar las cancelaciones en valores negativos resulta indispensable para la toma de decisiones: evita confundir comisiones de plataforma (<code>AMAZONFEE</code>) o dos órdenes mayoristas anuladas (<code>23843</code> y <code>23166</code>) con el desempeño comercial recurrente.
+      </p>
+
+      <div class="callout info">
+        <strong class="title">Próxima fase sugerida (v2 — fuera del alcance actual)</strong>
+        Con la base limpia y validada (<code>data/clean/ventas_limpias.csv</code> y <code>cancelaciones.csv</code>), las siguientes líneas quedan listas para desarrollarse en una versión futura:
+        segmentación <strong>RFM + clustering</strong> sobre los 4,338 clientes (incorporando gasto <em>neto</em> descontando cancelaciones), reglas de asociación (<em>market basket analysis</em>) y modelos predictivos de retención o demanda.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Atribución del dataset (CC BY 4.0)</h4>
+        <p><strong>Online Retail</strong> — Dataset ID: 352</p>
+        <p>Autor: Daqing Chen (London South Bank University)</p>
+        <p>Fuente: <a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">UCI Machine Learning Repository</a></p>
+        <p>Licencia: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
+      </div>
+      <div>
+        <h4>Reproducibilidad</h4>
+        <p>Todos los cálculos, tablas y gráficos fueron generados en Python 3.12 a partir de <code>data/raw/Online Retail.xlsx</code> (ignorado en Git).</p>
+        <p>Pipeline: <code>00_descargar_datos.py</code> → <code>01_limpieza.py</code> → <code>02_analisis.py</code> → <code>03_visualizaciones.py</code> → <code>04_construir_web.py</code>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del gráfico">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById("lightbox");
+      var big = document.getElementById("lightbox-img");
+      document.querySelectorAll("figure img").forEach(function (img) {
+        img.addEventListener("click", function () {
+          big.src = img.src;
+          big.alt = img.alt;
+          box.classList.add("open");
+        });
+      });
+      box.addEventListener("click", function () {
+        box.classList.remove("open");
+        big.src = "";
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("open")) {
+          box.classList.remove("open");
+          big.src = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

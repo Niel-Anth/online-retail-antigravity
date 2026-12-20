@@ -1,0 +1,23 @@
+# Datos originales y derivados pesados (no subir a GitHub)
+Online Retail.xlsx
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.csv
+data/raw/*.zip
+data/clean/*.csv
+data/clean/*.parquet
+
+# Entorno virtual y caché de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

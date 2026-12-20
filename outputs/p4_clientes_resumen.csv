@@ -1,0 +1,5 @@
+segmento,filas,facturas_unicas,clientes_unicos,ingreso_gbp,pct_sobre_base
+Ventas con CustomerID (base P4),392692,18532,4338,8887208.89,83.6
+Ventas sin CustomerID (excluidas de P4),132185,1427,0,1743839.85,16.4
+Clientes recurrentes (>= 2 pedidos),359794,17039,2845,8273219.33,93.09
+Clientes compra única (1 pedido),32898,1493,1493,613989.56,6.91

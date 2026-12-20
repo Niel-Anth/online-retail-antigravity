@@ -1,0 +1,36 @@
+StockCode,filas,facturas_unicas,ingreso_neto_gbp,precio_min,precio_max,descripcion_frecuente,con_customer_id,ItemCategory,ItemSubcategory,ItemObservation
+POST,1256,1254,66230.64,0.0,8142.75,POSTAGE,1196,No producto / Ajuste,Envío / Franqueo,
+DOT,710,710,206245.48,0.0,4505.17,DOTCOM POSTAGE,16,No producto / Ajuste,Envío / Franqueo,
+M,572,518,-68671.64,0.0,38970.0,Manual,465,No producto / Ajuste,Ajuste manual,
+15056BL,388,388,16263.220000000001,1.95,12.72,EDWARDIAN PARASOL BLACK,296,Producto,Producto (código especial),
+C2,144,144,6986.0,0.0,150.0,CARRIAGE,134,No producto / Ajuste,Envío / Transporte,
+D,77,65,-5696.22,0.01,1867.86,Discount,77,No producto / Ajuste,Descuento,
+S,63,19,-3049.39,2.8,570.0,SAMPLES,0,No producto / Ajuste,Muestras,
+BANK CHARGES,37,36,-7175.639,0.001,1050.15,Bank Charges,12,No producto / Ajuste,Comisión / Cargo financiero,
+AMAZONFEE,34,34,-221520.5,1.0,17836.46,AMAZON FEE,0,No producto / Ajuste,Comisión / Marketplace,
+CRUK,16,16,-7933.43,1.6,1100.44,CRUK Commission,16,No producto / Ajuste,Comisión / Donación,
+DCGSSGIRL,13,13,144.43,1.25,3.29,GIRLS PARTY BAG,0,Producto,Producto (código especial),
+DCGSSBOY,11,11,150.54999999999998,1.25,3.29,BOYS PARTY BAG,0,Producto,Producto (código especial),
+GIFT_0001_20,10,10,167.05,0.0,17.02,Dotcomgiftshop Gift Voucher £20.00,0,No producto / Ajuste,Vale de regalo,Reclasificado desde Producto
+GIFT_0001_10,9,9,74.97,0.0,8.33,Dotcomgiftshop Gift Voucher £10.00,0,No producto / Ajuste,Vale de regalo,Reclasificado desde Producto
+GIFT_0001_30,8,8,175.53,0.0,25.53,Dotcomgiftshop Gift Voucher £30.00,0,No producto / Ajuste,Vale de regalo,Reclasificado desde Producto
+DCGS0003,5,5,9.94,0.0,2.51,BOXED GLASS ASHTRAY,0,Producto,Producto (código especial),
+GIFT_0001_50,4,4,167.56,41.67,42.55,Dotcomgiftshop Gift Voucher £50.00,0,No producto / Ajuste,Vale de regalo,Reclasificado desde Producto
+PADS,4,4,0.003,0.0,0.001,PADS TO MATCH ALL CUSHIONS,4,Producto,Producto (código especial),Observación: precio unitario extremadamente bajo (£0.001)
+B,3,3,-11062.06,-11062.06,11062.06,Adjust bad debt,0,No producto / Ajuste,Ajuste contable (bad debt),
+GIFT_0001_40,3,3,100.69999999999999,33.33,34.04,Dotcomgiftshop Gift Voucher £40.00,0,No producto / Ajuste,Vale de regalo,Reclasificado desde Producto
+DCGS0069,2,2,15.79,0.0,15.79,OOH LA LA DOGS COLLAR,0,Producto,Producto (código especial),
+DCGS0076,2,2,48.39,16.13,16.13,SUNJAR LED NIGHT NIGHT LIGHT,0,Producto,Producto (código especial),
+DCGS0070,2,2,12.72,0.0,12.72,CAMOUFLAGE DOG COLLAR,0,Producto,Producto (código especial),
+79323LP,1,1,0.0,0.0,0.0,"Unsaleable, destroyed.",0,No producto / Ajuste,Mercancía destruida / Invendible,Reclasificado desde Producto; descripción indica mercancía destruida
+79323GR,1,1,0.0,0.0,0.0,"Unsaleable, destroyed.",0,No producto / Ajuste,Mercancía destruida / Invendible,Reclasificado desde Producto; descripción indica mercancía destruida
+DCGS0004,1,1,16.63,16.63,16.63,HAYNES CAMPER SHOULDER BAG,0,Producto,Producto (código especial),
+DCGS0055,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0071,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0068,1,1,0.0,0.0,0.0,ebay,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0066P,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0067,1,1,0.0,0.0,0.0,ebay,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0057,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0073,1,1,0.0,0.0,0.0,ebay,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0074,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente
+DCGS0072,1,1,0.0,0.0,0.0,,0,Producto,Auditoría (sin desc. comercial / ebay),Conservar para auditoría sin inventar descripción ni eliminar adicionalmente

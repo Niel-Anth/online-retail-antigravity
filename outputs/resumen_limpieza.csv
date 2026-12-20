@@ -1,0 +1,13 @@
+etapa,filas,ingreso_gbp,nota
+0. Dataset original (crudo),541909,9747747.93,Archivo data/raw/Online Retail.xlsx tras L1 (tipado)
+1. (-) Duplicados exactos (L2),-5268,-21740.98,8 columnas identicas; se conserva 1ra ocurrencia (ajuste al neto)
+= Subtotal unico,536641,9726006.95,Base sin duplicados exactos
+2. (-) Cancelaciones prefijo C (L3),-9251,893979.73,Exportadas a cancelaciones.csv (restar negativo suma al pasar de neto a ventas)
+3. (-) Ajustes prefijo A (L4),-3,11062.06,Adjust bad debt -> excluidos_auditoria.csv (restar negativo suma)
+4. (-) Cantidad <= 0 sin C (L4),-1336,-0.0,Mermas/ajustes inventario -> excluidos_auditoria.csv
+5. (-) Precio unitario <= 0 (L4),-1174,-0.0,Muestras/precios 0 -> excluidos_auditoria.csv
+= Ventas limpias totales (L6),524877,10631048.74,Conserva filas sin CustomerID e incluye 'No producto / Ajuste'
+   - De ellas: Producto,522540,10247219.32,Base para rankings y analisis de productos (P2)
+   - De ellas: No producto / Ajuste,2337,383829.42,"Envios, manuales, comisiones, descuentos, muestras, vales de regalo"
+   - De ellas: con CustomerID,392692,8887208.89,Base para analisis de clientes (P4)
+   - De ellas: sin CustomerID,132185,1743839.85,"Conservadas en P1-P3, excluidas en P4"

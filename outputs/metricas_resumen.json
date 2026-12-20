@@ -1,0 +1,143 @@
+{
+  "generado_en": "2026-12-20T13:02:41",
+  "fuente_datos": "data/clean/ (Etapa 1 definitiva)",
+  "totales": {
+    "filas_raw_conciliadas": 541909,
+    "ingreso_neto_raw_gbp": 9747747.93,
+    "ventas_limpias_filas": 524877,
+    "ventas_limpias_facturas": 19959,
+    "ventas_limpias_unidades": 5572419,
+    "ventas_limpias_ingreso_gbp": 10631048.74,
+    "producto_filas": 522540,
+    "producto_codigos_unicos": 3799,
+    "producto_ingreso_gbp": 10247219.32,
+    "producto_pct_ingreso": 96.39,
+    "no_producto_filas": 2337,
+    "no_producto_codigos_unicos": 12,
+    "no_producto_ingreso_gbp": 383829.42,
+    "no_producto_pct_ingreso": 3.61,
+    "cancelaciones_filas": 9251,
+    "cancelaciones_facturas": 3836,
+    "cancelaciones_gbp": -893979.73,
+    "tasa_cancelacion_global_pct": 8.41,
+    "ingreso_neto_post_limpieza_gbp": 9737069.01,
+    "ticket_promedio_pedido_gbp": 532.64,
+    "ticket_mediano_pedido_gbp": 303.3
+  },
+  "p1_temporal": {
+    "fecha_min": "2010-12-01T08:26:00",
+    "fecha_max": "2011-12-09T12:50:00",
+    "meses_completos": 12,
+    "mes_parcial": "2011-12",
+    "mes_parcial_filas": 24833,
+    "mes_parcial_ingreso_gbp": 637790.33,
+    "mes_pico_completo": "2011-11",
+    "mes_pico_ingreso_gbp": 1503866.78,
+    "mes_valle_completo": "2011-02",
+    "mes_valle_ingreso_gbp": 522545.56,
+    "dia_pico": "Jueves",
+    "dia_pico_ingreso_gbp": 2199292.57,
+    "sabado_filas": 0,
+    "hora_pico": 10,
+    "hora_pico_ingreso_gbp": 1444814.77,
+    "rango_horas_activas": "06:00–20:00"
+  },
+  "p2_productos": {
+    "codigos_producto_unicos": 3799,
+    "pareto_50_pct": {
+      "codigos": 234,
+      "pct_codigos": 6.16
+    },
+    "pareto_80_pct": {
+      "codigos": 816,
+      "pct_codigos": 21.48
+    },
+    "pareto_90_pct": {
+      "codigos": 1319,
+      "pct_codigos": 34.72
+    },
+    "top1_codigo": "22423",
+    "top1_descripcion": "REGENCY CAKESTAND 3 TIER",
+    "top1_ingreso_gbp": 174156.54,
+    "top15_pct_ingreso_producto": 11.71,
+    "pads_filas_en_ventas": 3,
+    "pads_ingreso_gbp": 0.003,
+    "vales_regalo_excluidos_filas": 31,
+    "vales_regalo_excluidos_gbp": 685.81
+  },
+  "p3_paises": {
+    "paises_unicos": 38,
+    "uk_ingreso_gbp": 8990682.03,
+    "uk_pct_ingreso": 84.57,
+    "uk_ticket_promedio_gbp": 498.98,
+    "uk_ticket_mediano_gbp": 299.94,
+    "internacional_ingreso_gbp": 1640366.71,
+    "internacional_pct_ingreso": 15.43,
+    "internacional_ticket_promedio_gbp": 845.11,
+    "internacional_ticket_mediano_gbp": 424.06,
+    "top3_internacionales": [
+      {
+        "Country": "Netherlands",
+        "ingreso_total_gbp": 285446.34,
+        "pct_ingreso_total": 2.69,
+        "ticket_mediano_gbp": 806.88
+      },
+      {
+        "Country": "EIRE",
+        "ingreso_total_gbp": 283140.52,
+        "pct_ingreso_total": 2.66,
+        "ticket_mediano_gbp": 651.72
+      },
+      {
+        "Country": "Germany",
+        "ingreso_total_gbp": 228678.4,
+        "pct_ingreso_total": 2.15,
+        "ticket_mediano_gbp": 354.85
+      }
+    ]
+  },
+  "p4_clientes": {
+    "clientes_unicos_id": 4338,
+    "ventas_con_id_filas": 392692,
+    "ventas_con_id_pct_filas": 74.82,
+    "ventas_con_id_gbp": 8887208.89,
+    "ventas_con_id_pct_ingreso": 83.6,
+    "ventas_sin_id_filas": 132185,
+    "ventas_sin_id_gbp": 1743839.85,
+    "clientes_recurrentes": 2845,
+    "tasa_recurrencia_pct": 65.58,
+    "ingreso_recurrentes_pct": 93.09,
+    "gasto_mediano_cliente_gbp": 668.57,
+    "gasto_promedio_cliente_gbp": 2048.69,
+    "pedidos_medianos_cliente": 2.0,
+    "pedidos_promedio_cliente": 4.27,
+    "concentracion_top1_pct": {
+      "clientes": 44,
+      "pct_gasto": 32.06
+    },
+    "concentracion_top5_pct": {
+      "clientes": 217,
+      "pct_gasto": 50.46
+    },
+    "concentracion_top10_pct": {
+      "clientes": 434,
+      "pct_gasto": 61.45
+    },
+    "concentracion_top20_pct": {
+      "clientes": 868,
+      "pct_gasto": 74.68
+    },
+    "cliente_top1_id": 14646,
+    "cliente_top1_gasto_gbp": 280206.02
+  },
+  "checks_etapa2": {
+    "p1_mensual_concilia": true,
+    "p1_dia_semana_concilia": true,
+    "p1_hora_concilia": true,
+    "p2_pareto_concilia": true,
+    "p2_cero_no_producto_en_ranking": true,
+    "p3_paises_concilia": true,
+    "p4_clientes_concilia": true,
+    "cancelaciones_concilia": true
+  }
+}

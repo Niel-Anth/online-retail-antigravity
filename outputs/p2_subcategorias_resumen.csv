@@ -1,0 +1,10 @@
+ItemCategory,ItemSubcategory,filas,codigos_unicos,unidades,ingreso_gbp,pct_ingreso_total
+Producto,Producto estándar,522121,3790,5558349,10229905.15,96.2267
+Producto,Producto (código especial),419,9,3038,17314.173,0.1629
+No producto / Ajuste,Envío / Franqueo,1832,2,3856,284350.65,2.6747
+No producto / Ajuste,Ajuste manual,317,1,6985,77752.82,0.7314
+No producto / Ajuste,Comisión / Marketplace,2,1,2,13761.09,0.1294
+No producto / Ajuste,Envío / Transporte,141,1,142,7051.0,0.0663
+No producto / Ajuste,Vale de regalo,31,5,33,685.81,0.0065
+No producto / Ajuste,Comisión / Cargo financiero,12,1,12,165.001,0.0016
+No producto / Ajuste,Muestras,2,1,2,63.05,0.0006
